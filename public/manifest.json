@@ -1,0 +1,16 @@
+{
+  "name": "InsuranceTime",
+  "short_name": "InsuranceTime",
+  "description": "Νέα ασφαλιστικής αγοράς από το insurancetime.gr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#ffffff",
+  "theme_color": "#d11f2f",
+  "lang": "el",
+  "icons": [
+    { "src": "/app-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/app-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
