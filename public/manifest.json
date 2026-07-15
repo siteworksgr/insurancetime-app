@@ -10,7 +10,7 @@
   "theme_color": "#d11f2f",
   "lang": "el",
   "icons": [
-    { "src": "/app-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/app-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/app-icon.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/app-icon.png?v=2", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
