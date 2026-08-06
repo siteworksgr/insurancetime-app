@@ -142,17 +142,31 @@ const PostDetail = () => {
           <span className="flex items-center gap-1.5"><Calendar className="h-4 w-4" />{formatDate(post.date)}</span>
         </div>
 
-        <div
-          className="post-content text-base text-foreground"
-          dangerouslySetInnerHTML={{ __html: post.content.rendered }}
-        />
+        {isLong ? (
+          <div className="post-content text-base text-foreground">
+            <div dangerouslySetInnerHTML={{ __html: getPreview(post.content.rendered, PREVIEW_WORDS) }} />
+            <a
+              href={post.link} target="_blank" rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-2 text-primary font-medium hover:underline"
+            >
+              Συνέχεια στο insurancetime.gr <ExternalLink className="h-4 w-4" />
+            </a>
+          </div>
+        ) : (
+          <div
+            className="post-content text-base text-foreground"
+            dangerouslySetInnerHTML={{ __html: post.content.rendered }}
+          />
+        )}
 
-        <a
-          href={post.link} target="_blank" rel="noopener noreferrer"
-          className="mt-8 inline-flex items-center gap-2 text-primary font-medium hover:underline"
-        >
-          Άνοιγμα στο insurancetime.gr <ExternalLink className="h-4 w-4" />
-        </a>
+        {!isLong && (
+          <a
+            href={post.link} target="_blank" rel="noopener noreferrer"
+            className="mt-8 inline-flex items-center gap-2 text-primary font-medium hover:underline"
+          >
+            Άνοιγμα στο insurancetime.gr <ExternalLink className="h-4 w-4" />
+          </a>
+        )}
       </article>
     </div>
   );
