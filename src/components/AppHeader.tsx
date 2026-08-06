@@ -7,9 +7,7 @@ export function AppHeader() {
     <header className="sticky top-0 z-40 bg-background/85 backdrop-blur border-b border-border safe-top">
       <div className="max-w-2xl mx-auto px-4 h-14 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2 font-bold">
-          <span className="h-8 w-8 rounded-lg gradient-brand grid place-items-center text-primary-foreground">
-            <Newspaper className="h-4 w-4" />
-          </span>
+          
           <span className="text-base tracking-tight">
             Insurance<span className="text-primary">time</span>
           </span>
