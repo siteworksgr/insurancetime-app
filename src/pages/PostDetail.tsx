@@ -8,7 +8,6 @@ import { useBookmarks } from "@/lib/bookmarks";
 import { toast } from "sonner";
 
 const LONG_POST_WORDS = 1000;
-const PREVIEW_WORDS = 200;
 
 function countWords(html: string): number {
   const text = decodeHTML(html.replace(/<[^>]+>/g, " ")).trim();
@@ -16,12 +15,79 @@ function countWords(html: string): number {
   return text.split(/\s+/).length;
 }
 
-function getPreview(html: string, wordLimit: number): string {
-  const text = decodeHTML(html.replace(/<[^>]+>/g, " ")).trim();
-  const words = text.split(/\s+/);
-  if (words.length <= wordLimit) return html;
-  const preview = words.slice(0, wordLimit).join(" ");
-  return `<p>${preview}…</p>`;
+function truncateHTML(html: string, wordLimit: number): string {
+  const wrapper = document.createElement("div");
+  wrapper.innerHTML = html;
+
+  let wordsSeen = 0;
+  let shouldStop = false;
+
+  function truncateNode(node: Node): Node | null {
+    if (shouldStop) return null;
+
+    if (node.nodeType === Node.TEXT_NODE) {
+      const text = node.textContent || "";
+      const wordArray = text.trim().split(/\s+/).filter((w) => w.length > 0);
+
+      if (wordsSeen + wordArray.length > wordLimit) {
+        const remaining = wordLimit - wordsSeen;
+        let currentWord = 0;
+        let cutAt = text.length;
+
+        for (let i = 0; i < text.length; i++) {
+          const isWordStart = i === 0 || /\s/.test(text[i - 1]);
+          if (isWordStart && text[i].trim()) {
+            if (currentWord === remaining) {
+              cutAt = i;
+              break;
+            }
+            currentWord++;
+          }
+        }
+
+        node.textContent = text.slice(0, cutAt).trimEnd() + "…";
+        shouldStop = true;
+        return node;
+      }
+
+      wordsSeen += wordArray.length;
+      return node;
+    }
+
+    if (node.nodeType === Node.ELEMENT_NODE) {
+      const el = node as HTMLElement;
+      const children = Array.from(el.childNodes);
+      const kept: Node[] = [];
+
+      for (const child of children) {
+        const truncated = truncateNode(child);
+        if (truncated) kept.push(truncated);
+        if (shouldStop) break;
+      }
+
+      el.innerHTML = "";
+      kept.forEach((c) => el.appendChild(c));
+
+      if (el.childNodes.length === 0) return null;
+      return el;
+    }
+
+    return node;
+  }
+
+  const children = Array.from(wrapper.childNodes);
+  const kept: Node[] = [];
+
+  for (const child of children) {
+    const truncated = truncateNode(child);
+    if (truncated) kept.push(truncated);
+    if (shouldStop) break;
+  }
+
+  wrapper.innerHTML = "";
+  kept.forEach((c) => wrapper.appendChild(c));
+
+  return wrapper.innerHTML;
 }
 
 const PostDetail = () => {
