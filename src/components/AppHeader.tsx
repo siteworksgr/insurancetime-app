@@ -11,7 +11,7 @@ export function AppHeader() {
             <Newspaper className="h-4 w-4" />
           </span>
           <span className="text-base tracking-tight">
-            Insurance<span className="text-primary">Time</span>
+            Insurance<span className="text-primary">time</span>
           </span>
         </Link>
         <nav className="flex items-center gap-1">
