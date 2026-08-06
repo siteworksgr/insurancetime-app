@@ -110,7 +110,7 @@ const PostDetail = () => {
   useEffect(() => {
     if (post) {
       const title = decodeHTML(post.title.rendered);
-      document.title = `${title} — InsuranceTime`;
+      document.title = `${title} — Insurancetime`;
     }
   }, [post]);
 

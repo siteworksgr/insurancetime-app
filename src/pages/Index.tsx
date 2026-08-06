@@ -21,7 +21,7 @@ const Index = () => {
   const [pullY, setPullY] = useState(0);
 
   useEffect(() => {
-    document.title = "InsuranceTime — Νέα ασφαλιστικής αγοράς";
+    document.title = "Insurancetime — Νέα ασφαλιστικής αγοράς";
     const meta = document.querySelector('meta[name="description"]');
     const desc = "Διαβάστε τα τελευταία νέα από το insurancetime.gr σε μια γρήγορη mobile εφαρμογή.";
     if (meta) meta.setAttribute("content", desc);

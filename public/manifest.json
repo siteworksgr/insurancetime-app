@@ -1,6 +1,6 @@
 {
-  "name": "InsuranceTime",
-  "short_name": "InsuranceTime",
+  "name": "Insurancetime",
+  "short_name": "Insurancetime",
   "description": "Νέα ασφαλιστικής αγοράς από το insurancetime.gr",
   "start_url": "/",
   "scope": "/",
