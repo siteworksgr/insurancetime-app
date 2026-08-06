@@ -7,6 +7,23 @@ import { fetchPost, decodeHTML, formatDate, getAuthor, getCategories, getFeature
 import { useBookmarks } from "@/lib/bookmarks";
 import { toast } from "sonner";
 
+const LONG_POST_WORDS = 1000;
+const PREVIEW_WORDS = 200;
+
+function countWords(html: string): number {
+  const text = decodeHTML(html.replace(/<[^>]+>/g, " ")).trim();
+  if (!text) return 0;
+  return text.split(/\s+/).length;
+}
+
+function getPreview(html: string, wordLimit: number): string {
+  const text = decodeHTML(html.replace(/<[^>]+>/g, " ")).trim();
+  const words = text.split(/\s+/);
+  if (words.length <= wordLimit) return html;
+  const preview = words.slice(0, wordLimit).join(" ");
+  return `<p>${preview}…</p>`;
+}
+
 const PostDetail = () => {
   const { id } = useParams();
   const nav = useNavigate();
@@ -76,6 +93,8 @@ const PostDetail = () => {
   const author = getAuthor(post);
   const saved = isBookmarked(post.id);
   const plainExcerpt = decodeHTML(post.excerpt.rendered.replace(/<[^>]+>/g, "")).trim().slice(0, 160);
+  const wordCount = countWords(post.content.rendered);
+  const isLong = wordCount > LONG_POST_WORDS;
 
   return (
     <div className="min-h-screen bg-background pb-16">
@@ -123,17 +142,31 @@ const PostDetail = () => {
           <span className="flex items-center gap-1.5"><Calendar className="h-4 w-4" />{formatDate(post.date)}</span>
         </div>
 
-        <div
-          className="post-content text-base text-foreground"
-          dangerouslySetInnerHTML={{ __html: post.content.rendered }}
-        />
+        {isLong ? (
+          <div className="post-content text-base text-foreground">
+            <div dangerouslySetInnerHTML={{ __html: getPreview(post.content.rendered, PREVIEW_WORDS) }} />
+            <a
+              href={post.link} target="_blank" rel="noopener noreferrer"
+              className="mt-4 inline-flex items-center gap-2 text-primary font-medium hover:underline"
+            >
+              Συνέχεια στο insurancetime.gr <ExternalLink className="h-4 w-4" />
+            </a>
+          </div>
+        ) : (
+          <div
+            className="post-content text-base text-foreground"
+            dangerouslySetInnerHTML={{ __html: post.content.rendered }}
+          />
+        )}
 
-        <a
-          href={post.link} target="_blank" rel="noopener noreferrer"
-          className="mt-8 inline-flex items-center gap-2 text-primary font-medium hover:underline"
-        >
-          Άνοιγμα στο insurancetime.gr <ExternalLink className="h-4 w-4" />
-        </a>
+        {!isLong && (
+          <a
+            href={post.link} target="_blank" rel="noopener noreferrer"
+            className="mt-8 inline-flex items-center gap-2 text-primary font-medium hover:underline"
+          >
+            Άνοιγμα στο insurancetime.gr <ExternalLink className="h-4 w-4" />
+          </a>
+        )}
       </article>
     </div>
   );
