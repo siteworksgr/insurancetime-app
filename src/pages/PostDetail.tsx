@@ -93,6 +93,8 @@ const PostDetail = () => {
   const author = getAuthor(post);
   const saved = isBookmarked(post.id);
   const plainExcerpt = decodeHTML(post.excerpt.rendered.replace(/<[^>]+>/g, "")).trim().slice(0, 160);
+  const wordCount = countWords(post.content.rendered);
+  const isLong = wordCount > LONG_POST_WORDS;
 
   return (
     <div className="min-h-screen bg-background pb-16">
