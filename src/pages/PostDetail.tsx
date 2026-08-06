@@ -210,7 +210,7 @@ const PostDetail = () => {
 
         {isLong ? (
           <div className="post-content text-base text-foreground">
-            <div dangerouslySetInnerHTML={{ __html: getPreview(post.content.rendered, PREVIEW_WORDS) }} />
+            <div dangerouslySetInnerHTML={{ __html: truncateHTML(post.content.rendered, LONG_POST_WORDS) }} />
             <a
               href={post.link} target="_blank" rel="noopener noreferrer"
               className="mt-4 inline-flex items-center gap-2 text-primary font-medium hover:underline"
