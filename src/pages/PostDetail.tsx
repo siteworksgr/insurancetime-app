@@ -7,6 +7,23 @@ import { fetchPost, decodeHTML, formatDate, getAuthor, getCategories, getFeature
 import { useBookmarks } from "@/lib/bookmarks";
 import { toast } from "sonner";
 
+const LONG_POST_WORDS = 1000;
+const PREVIEW_WORDS = 200;
+
+function countWords(html: string): number {
+  const text = decodeHTML(html.replace(/<[^>]+>/g, " ")).trim();
+  if (!text) return 0;
+  return text.split(/\s+/).length;
+}
+
+function getPreview(html: string, wordLimit: number): string {
+  const text = decodeHTML(html.replace(/<[^>]+>/g, " ")).trim();
+  const words = text.split(/\s+/);
+  if (words.length <= wordLimit) return html;
+  const preview = words.slice(0, wordLimit).join(" ");
+  return `<p>${preview}…</p>`;
+}
+
 const PostDetail = () => {
   const { id } = useParams();
   const nav = useNavigate();
