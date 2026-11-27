@@ -1,9 +1,5 @@
 {
   "appId": "app.lovable.deed23cad69f4857a7267489efd84ee9",
   "appName": "insurancetime-app",
-  "webDir": "dist",
-  "server": {
-    "url": "https://deed23ca-d69f-4857-a726-7489efd84ee9.lovableproject.com?forceHideBadge=true",
-    "cleartext": true
-  }
+  "webDir": "dist"
 }
